@@ -26,7 +26,7 @@ type runtimeContext struct {
 
 func NewRuntimeContext(
 	host arwen.VMHost,
-	blockChainHook vmcommon.BlockchainHook,
+	_ vmcommon.BlockchainHook,
 	vmType []byte,
 ) (*runtimeContext, error) {
 	context := &runtimeContext{
@@ -202,32 +202,29 @@ func (context *runtimeContext) CleanInstance() {
 
 func (context *runtimeContext) GetFunctionToCall() (wasmer.ExportedFunctionCallback, error) {
 	exports := context.instance.Exports
-	function, ok := exports[context.callFunction]
-
-	if !ok {
-		function, ok = exports["main"]
+	if function, ok := exports[context.callFunction]; ok {
+		return function, nil
 	}
 
-	if !ok {
-		return nil, arwen.ErrFuncNotFound
+	if function, ok := exports["main"]; ok {
+		return function, nil
 	}
 
-	return function, nil
+	return nil, arwen.ErrFuncNotFound
 }
 
 func (context *runtimeContext) GetInitFunction() wasmer.ExportedFunctionCallback {
 	exports := context.instance.Exports
-	init, ok := exports[arwen.InitFunctionName]
 
-	if !ok {
-		init, ok = exports[arwen.InitFunctionNameEth]
+	if init, ok := exports[arwen.InitFunctionName]; ok {
+		return init
 	}
 
-	if !ok {
-		init = nil
+	if init, ok := exports[arwen.InitFunctionNameEth]; ok {
+		return init
 	}
 
-	return init
+	return nil
 }
 
 func (context *runtimeContext) MemLoad(offset int32, length int32) ([]byte, error) {

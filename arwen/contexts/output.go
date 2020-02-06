@@ -53,6 +53,7 @@ func newVMOutputAccount(address []byte) *vmcommon.OutputAccount {
 		Address:        address,
 		Nonce:          0,
 		BalanceDelta:   big.NewInt(0),
+		Balance:        big.NewInt(0),
 		StorageUpdates: make(map[string]*vmcommon.StorageUpdate),
 	}
 }
@@ -127,7 +128,7 @@ func (context *outputContext) ClearReturnData() {
 	context.outputState.ReturnData = make([][]byte, 0)
 }
 
-func (context *outputContext) SelfDestruct(addr []byte, beneficiary []byte) {
+func (context *outputContext) SelfDestruct(_ []byte, _ []byte) {
 	panic("not implemented")
 }
 
@@ -178,7 +179,7 @@ func (context *outputContext) AddTxValueToAccount(address []byte, value *big.Int
 }
 
 // adapt vm output and all saved data from sc run into VM Output
-func (context *outputContext) GetVMOutput(result wasmer.Value) *vmcommon.VMOutput {
+func (context *outputContext) GetVMOutput(_ wasmer.Value) *vmcommon.VMOutput {
 	context.outputState.GasRemaining = context.host.Metering().GasLeft()
 	return context.outputState
 }
@@ -189,10 +190,12 @@ func (context *outputContext) DeployCode(address []byte, code []byte) {
 }
 
 func (context *outputContext) CreateVMOutputInCaseOfError(errCode vmcommon.ReturnCode, message string) *vmcommon.VMOutput {
-	vmOutput := &vmcommon.VMOutput{GasRemaining: 0, GasRefund: big.NewInt(0)}
-	vmOutput.ReturnCode = errCode
-	vmOutput.ReturnMessage = message
-	return vmOutput
+	return &vmcommon.VMOutput{
+		GasRemaining:  0,
+		GasRefund:     big.NewInt(0),
+		ReturnCode:    errCode,
+		ReturnMessage: message,
+	}
 }
 
 func mergeVMOutputs(leftOutput *vmcommon.VMOutput, rightOutput *vmcommon.VMOutput) {
