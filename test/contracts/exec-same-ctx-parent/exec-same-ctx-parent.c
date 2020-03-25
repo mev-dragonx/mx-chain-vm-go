@@ -14,7 +14,7 @@ byte parentTransferData[] = "parentTransferData";
 
 byte executeValue[] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,99};
 u32 executeArgumentsLengths[] = {32, 6};
-byte executeArgumentsData[] = "asdfoottxxwlllllllllllwrraatttttqwerty";
+byte executeArgumentsData[] = "childTransferReceiver...........qwerty";
 
 void finishResult(int);
 u32 reverseU32(u32);
@@ -65,6 +65,8 @@ void parentFunctionChildCall() {
 			(byte*)executeArgumentsLengths,
 			executeArgumentsData
 	);
+
+	// TODO assert that the storage changes made by the child are visible here
 	finishResult(result);
 }
 
