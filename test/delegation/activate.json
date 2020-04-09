@@ -63,7 +63,7 @@
             {
                 "results": [
                     {
-                        "out": [ "" ],
+                        "out": [],
                         "status": "",
                         "gas": "*",
                         "logs": [
