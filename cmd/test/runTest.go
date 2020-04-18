@@ -72,7 +72,7 @@ func (te *arwenTestExecutor) Run(test *ij.Test) error {
 
 			// check results
 			checkGas := te.checkGas && test.CheckGas && blResult.CheckGas
-			err = checkTxResults(txIndex, *blResult, checkGas, output)
+			err = checkTxResults(txIndex, blResult, checkGas, output)
 			if err != nil {
 				return err
 			}
