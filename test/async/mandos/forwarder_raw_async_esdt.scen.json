@@ -38,7 +38,7 @@
                 "function": "forward_async_call",
                 "arguments": [
                     "address:vault",
-                    "str:accept_payment"
+                    "str:accept_funds"
                 ],
                 "gasLimit": "1,000,000",
                 "gasPrice": "0"
