@@ -48,6 +48,28 @@
 				"gas": "*",
 				"refund": "*"
 			}
+		},
+		{
+			"step": "scCall",
+			"txId": "create-pair",
+			"tx": {
+				"from": "address:owner",
+				"to": "address:router_contract",
+				"value": "0",
+				"function": "createPair",
+				"arguments": [
+					"str:BLC-abcdef",
+					"str:BLC-abcdef"
+				],
+				"gasLimit": "100,000,000",
+				"gasPrice": "0"
+			},
+			"expect": {
+				"status": "4",
+				"message": "*",
+				"gas": "*",
+				"refund": "*"
+			}
 		}
 	]
 }
