@@ -6,26 +6,6 @@
 			"path": "stake.scen.json"
 		},
 		{
-			"step": "checkState",
-			"accounts": {
-				"address:user1": {
-					"nonce": "8",
-					"balance": "1000000000000000000000000000000",
-					"esdt": {
-						"str:ALC-abcdef": "3000000000",
-						"str:BLC-abcdef": "5000000000",
-						"str:WEGLD-abcdef": "3000000000",
-						"str:LPTOK-abcdef": "1899999000",
-						"str:STAKING-abcdef": {
-							"nonce": "1",
-							"value": "99999000"
-						}
-					}
-				},
-				"+": ""
-			}
-		},
-		{
 			"step": "scCall",
 			"txId": "unstake",
 			"tx": {
@@ -36,7 +16,7 @@
 				"esdt": {
 					"tokenIdentifier": "str:STAKING-abcdef",
 					"value": "100,000",
-					"nonce": "1"
+					"nonce": "2"
 				},
 				"arguments": [],
 				"gasLimit": "100,000,000",
@@ -63,7 +43,7 @@
 				"gasPrice": "0"
 			},
 			"expect": {
-				"out": ["0"],
+				"out": ["199,900,000"],
 				"status": "",
 				"gas": "*",
 				"refund": "*"
@@ -77,12 +57,15 @@
 				"to": "address:staking_contract",
 				"value": "0",
 				"function": "getUnbondEpoch",
-				"arguments": [],
+				"arguments": [
+					"address:user1",
+					"str:LPTOK-abcdef"
+				],
 				"gasLimit": "100,000,000",
 				"gasPrice": "0"
 			},
 			"expect": {
-				"out": ["0"],
+				"out": ["0x0a"],
 				"status": "",
 				"gas": "*",
 				"refund": "*"
@@ -104,7 +87,7 @@
 				"gasPrice": "0"
 			},
 			"expect": {
-				"out": ["0"],
+				"out": ["0x0186a0"],
 				"status": "",
 				"gas": "*",
 				"refund": "*"
