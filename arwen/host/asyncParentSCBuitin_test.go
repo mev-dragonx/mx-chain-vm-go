@@ -29,12 +29,8 @@ func addAsyncBuiltinParentMethodsToInstanceMock(instanceMock *mock.InstanceMock,
 
 		host.Metering().UseGas(testConfig.gasUsedByParent)
 
-		destinationForBuildInCall := host.Runtime().GetSCAddress()
-
 		callData := txDataBuilder.NewBuilder()
 		callData.Func(function)
-		callData.Bytes(destinationForBuildInCall)
-		callData.Bytes(arguments[2])
 
 		err := host.Runtime().ExecuteAsyncCall(destination, callData.ToBytes(), value)
 		require.Nil(t, err)
