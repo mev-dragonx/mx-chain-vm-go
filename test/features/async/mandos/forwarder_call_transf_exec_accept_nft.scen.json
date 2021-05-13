@@ -10,11 +10,7 @@
                     "esdt": {
                         "str:NFT-0001": {
                             "nonce": "5",
-                            "balance": "1",
-                            "lastNonce": "1",
-                            "roles": [
-                                "ESDTRoleNFTCreate"
-                            ]
+                            "balance": "1"
                         }
                     },
                     "storage": {},
@@ -80,7 +76,10 @@
                     "nonce": "*",
                     "balance": "0",
                     "esdt": {
-                        "str:TEST-TOKEN": "0"
+                        "str:NFT-0001": {
+                            "nonce": "5",
+                            "balance": "1"
+                        }
                     },
                     "storage": {},
                     "code": ""
