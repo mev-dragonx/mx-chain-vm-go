@@ -28,12 +28,12 @@
                         }
                     },
                     "storage": {
-                        "str:farming_pool_token_id": "str:MEX-abcdef",
+                        "str:farming_token_id": "str:LPTOK-abcdef",
                         "str:farm_token_id": "str:FARM-abcdef",
+                        "str:reward_token_id": "str:MEX-abcdef",
                         "str:router_address": "address:owner",
                         "str:state": "1",
-                        "str:owner": "address:owner",
-                        "str:farm_with_lp_tokens": "1"
+                        "str:owner": "address:owner"
                     },
                     "code": "file:../../output/elrond_dex_farm.wasm",
                     "owner": "address:owner"
