@@ -4,20 +4,11 @@
         {
             "step": "setState",
             "accounts": {
-                "address:a_user": {
-                    "nonce": "0",
-                    "balance": "0"
-                },
+                "address:a_user": {},
                 "sc:forwarder": {
-                    "nonce": "0",
-                    "balance": "0",
-                    "storage": {},
                     "code": "file:../forwarder/output/forwarder.wasm"
                 },
                 "sc:child": {
-                    "nonce": "0",
-                    "balance": "0",
-                    "storage": {},
                     "owner": "sc:forwarder",
                     "code":"file:../vault/output/vault.wasm"
                 }
@@ -39,20 +30,13 @@
                 "gasPrice": "0"
             },
             "expect": {
-                "status": "0",
-                "message": "",
-                "out": [],
-                "gas": "*",
-                "refund": "*"
+                "out": []
             }
         },
         {
             "step": "checkState",
             "accounts": {
                 "sc:child": {
-                    "nonce": "0",
-                    "balance": "0",
-                    "storage": {},
                     "code": "file:../forwarder/output/forwarder.wasm"
                 },
                 "+": {}
