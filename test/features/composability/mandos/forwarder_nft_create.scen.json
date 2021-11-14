@@ -70,7 +70,7 @@
                         "address": "sc:forwarder",
                         "endpoint": "str:ESDTNFTCreate",
                         "topics": [
-                            "str:NFT-0001",
+                            "str:NFT-000001",
                             "2",
                             "1",
                             "*"
@@ -82,7 +82,7 @@
                         "endpoint": "str:nft_create",
                         "topics": [
                             "str:create",
-                            "str:NFT-0001",
+                            "str:NFT-000001",
                             "2",
                             "1"
                         ],
